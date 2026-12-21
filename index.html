@@ -3302,7 +3302,7 @@ function lKeyHy(){lKey([{c:'#2a140c',t:'CO₂ Ablated · tissue removed'},{c:'#c
    Depths, column widths, coverage and downtime bands are an illustrative teaching model. */
 var LY={open:false,topic:'hy',ci:{hy:0,md:0,rt:0,en:0,dn:0,sk:0,fa:0},md:'hg',ratio:2,pat:'scan',skin:1,cW:20,cms:1.4,pW:10,pms:4,den:3,fired:false,healed:false,concerns:true};
 const YMD=[['hg','HyGrid'],['gs','Grid Sequential'],['hp','HyPer'],['co','ProScan CO₂'],['15','ProScan 1570']];
-const YRAT=[[3,1],[2,1],[1,1],[1,2],[1,3]],YSP=[.9,.75,.62,.52,.44],YMEL=[.15,.15,.3,.6,.8];
+const YRAT=[[3,1],[2,1],[1,1],[1,2],[1,3]],YSP=[.9,.75,.62,.52,.44],YMEL=[.15,.15,.3,.6,.8,.8];
 const YCW=[5,8,10,12,15,20,25,30,35,40,45,50,55,60,65,70],YCMS=[.4,.5,.6,.8,1,1.2,1.4,1.6,2,2.4,3,4],YPMS=[.4,1,2,3,4,5,6,8,10,12];
 const YTOP={hy:'Hybrid Laser',md:'Treatment Modes',rt:'HyGrid Ratio',en:'Energy',dn:'Density',sk:'Skin Type',fa:'Full Access'};
 const YGOLD='#d9a441',YCO2='#2a140c';
@@ -3330,12 +3330,12 @@ function yPattern(){const P=[],sp=YSP[LY.den-1],ax=5.4,az=3.5;let s=31;const rnd
  const nx=Math.floor(2*ax/sp),nz=Math.floor(2*az/sp),ox=-nx*sp/2,oz=-nz*sp/2,r=YRAT[LY.ratio],n=r[0]+r[1];
  for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){let t;if(LY.md==='hg')t=((i+j)%n)<r[0]?'c':'p';else if(LY.md==='gs')t='s';else t=LY.md==='co'?'c':'p';P.push([ox+i*sp,oz+j*sp,t]);}
  return P;}
-const YTBL={hg:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['II–III','20 / 1.4','10 / 4','3'],['IV–V','15 / 1','8 / 4','3']],map:[-1,0,0,1,1],n:'Recommended Settings · HyGrid · Skin Resurfacing · Cooling On'},
- hp:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['II–III','20 / 1.4','10 / 4','3'],['IV–V','15 / 1','8 / 4','3']],map:[-1,0,0,1,1],n:'HyPer uses the HyGrid values.'},
- gs:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['I–IV','15 / 0.5','7 / 4','2']],map:[0,0,0,0,-1],n:'Recommended Settings · Grid (Sequentially) · Skin Resurfacing · Cooling On'},
- co:{h:['Skin','CO₂ W','CO₂ ms','Density'],r:[['I–III','20–50','1.2–2.4','3–4'],['IV','10–40','1–2','2–3'],['V','8–20','1–1.4','2–3']],map:[0,0,0,1,2],n:'Recommended Settings · CO₂ Grid · Skin Resurfacing · Cooling On'},
- '15':{h:['Skin','1570 W','1570 ms','Density'],r:[['II–V','8–12','4–5','2–3']],map:[-1,0,0,0,0],n:'Recommended Settings · 1570 Grid · Skin Resurfacing · Cooling On'}};
-function yTbl(){const t=YTBL[LY.md],k=t.map[LY.skin];return `<table class="lqt"><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr>${t.r.map((r,i)=>`<tr${k===i?' class="on"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="lqn">${t.n}${k<0?` · Skin ${['I','II','III','IV','V'][LY.skin]} is not listed for this mode; nearest row shown.`:''}</div>`;}
+const YTBL={hg:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['II–III','20 / 1.4','10 / 4','3'],['IV–VI','15 / 1','8 / 4','3']],map:[-1,0,0,1,1,1],n:'Recommended Settings · HyGrid · Skin Resurfacing · Cooling On'},
+ hp:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['II–III','20 / 1.4','10 / 4','3'],['IV–VI','15 / 1','8 / 4','3']],map:[-1,0,0,1,1,1],n:'HyPer uses the HyGrid values.'},
+ gs:{h:['Skin','CO₂ W / ms','1570 W / ms','Density'],r:[['I–IV','15 / 0.5','7 / 4','2']],map:[0,0,0,0,-1,-1],n:'Recommended Settings · Grid (Sequentially) · Skin Resurfacing · Cooling On'},
+ co:{h:['Skin','CO₂ W','CO₂ ms','Density'],r:[['I–III','20–50','1.2–2.4','3–4'],['IV','10–40','1–2','2–3'],['V–VI','8–20','1–1.4','2–3']],map:[0,0,0,1,2,2],n:'Recommended Settings · CO₂ Grid · Skin Resurfacing · Cooling On'},
+ '15':{h:['Skin','1570 W','1570 ms','Density'],r:[['II–VI','8–12','4–5','2–3']],map:[-1,0,0,0,0,0],n:'Recommended Settings · 1570 Grid · Skin Resurfacing · Cooling On'}};
+function yTbl(){const t=YTBL[LY.md],k=t.map[LY.skin];return `<table class="lqt"><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr>${t.r.map((r,i)=>`<tr${k===i?' class="on"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="lqn">${t.n}${k<0?` · Skin ${['I','II','III','IV','V','VI'][LY.skin]} is not listed for this mode; nearest row shown.`:''}</div>`;}
 const YCARDS={fa:[LFA],
  hy:[{h:'Two Lasers, One Handpiece',d:'10,600 nm CO₂ + 1570 nm',p:'Alma Hybrid puts an <b>ablative</b> 10,600 nm CO₂ laser and a <b>non-ablative</b> 1570 nm laser in one platform. Both come out of a single ProScan scanner handpiece with no consumables, so you can use either one on its own or combine them in the same pass.'},
   {h:'CO₂: Ablative',d:'Vaporizes Microscopic Columns',p:'CO₂ energy is absorbed by the water in skin, so each pulse vaporizes a tiny open column (dark) with a heat-sealed coagulation collar around it (red). Ablative fractional lasers give dramatic results but carry more downtime.'},
@@ -3351,7 +3351,7 @@ const YCARDS={fa:[LFA],
  rt:[{h:'What the Ratio Means',d:'CO₂ Pulses : 1570 Pulses',p:'The HyGrid Ratio is the ratio between CO₂ and 1570 pulses within the scanning pattern. <b>3:1</b> means three CO₂ columns for every 1570 column; <b>1:3</b> is the reverse. Tap 3:1 and 1:3 and fire to watch the dark (CO₂) and gold (1570) columns trade places. The other ratios unlock as you swipe.'},
   {h:'More CO₂ (3:1, 2:1)',d:'More Open Columns',p:'More of the treated spots are ablative. That means more surface renewal (texture, fine lines, sun damage) and more open micro-wounds, so expect more downtime. Watch the Skin Coverage split and Expected Downtime bars.'},
   {h:'Even Mix (1:1)',d:'Alternating CO₂ and 1570',p:'Every other point is CO₂, giving a checkerboard of both injuries. Before-and-after results are shown with HyGrid 1:1 and with HyPer 1:1, the randomized version of the same mix.'},
-  {h:'More 1570 (1:2, 1:3)',d:'More Intact-Surface Columns',p:'More of the spots are 1570 columns that heat deeper under an intact surface. That gives more dermal coagulation for remodeling and scars, with fewer open wounds. On darker skin, the IV–V HyGrid row also lowers CO₂ to 15 W / 1 ms (see Skin Type).'}],
+  {h:'More 1570 (1:2, 1:3)',d:'More Intact-Surface Columns',p:'More of the spots are 1570 columns that heat deeper under an intact surface. That gives more dermal coagulation for remodeling and scars, with fewer open wounds. On darker skin, the IV–VI HyGrid row also lowers CO₂ to 15 W / 1 ms (see Skin Type).'}],
  en:[{h:'Energy = Power × Pulse Duration',d:'Set Separately for Each Laser',p:'Each laser has its own power (W) and pulse duration (ms). Energy per pulse (mJ) is W × ms, rounded down as on the unit: 20 W × 1.4 ms = 28 mJ. Ranges: <b>CO₂</b> up to 70 W, 0.4–4 ms, up to 240 mJ. <b>1570</b> up to 15 W, 0.4–12 ms, up to 144 mJ.'},
   {h:'CO₂ Power and Pulse',d:'Depth vs Heat Spread',p:'At the same pulse duration, more CO₂ watts put more energy into each column, so it vaporizes <b>deeper</b> (deeper lines and scars). At the same power, a longer pulse lets heat spread sideways, so the red coagulation collar gets <b>wider</b>: more tightening, but more heat in the skin and more caution on darker skin.'},
   {h:'1570 Power and Pulse',d:'A Deeper, Wider Coagulation Column',p:'More 1570 energy makes the gold column <b>deeper and wider</b>: more dermal coagulation for remodeling, while the surface stays intact. Suggested 1570 settings are 8–12 W at 4–5 ms (32–60 mJ) for 1570 resurfacing.'},
@@ -3360,7 +3360,7 @@ const YCARDS={fa:[LFA],
   {h:'Coverage vs Downtime',d:'Stay Fractional',p:'Watch the Skin Coverage bar and its CO₂ / 1570 split. Fractional works because untreated skin between the columns heals the wounds fast. Push density too far and it starts acting like a full-surface treatment, with full-surface downtime. Coverage ranges: CO₂ 3–37 %, 1570 10–70 %.'},
   {h:'If the Skin Over-Reacts',d:'What to Change',p:'If there is excessive redness or swelling, switch to Singular mode or lower the density, pulse duration or power. For a deeper CO₂ effect, overlap pulses; for a superficial one, use non-overlapping passes.'}],
  sk:[{h:'Darker Skin, Gentler Settings',d:'',p:()=>yTbl()},
-  {h:'Skin Test and PIH',d:'Treatment Tips',p:'Always run a skin test before the first treatment, starting at the lowest suggested settings for the skin type. Take extra care with darker skin: with CO₂, the risk of dyspigmentation is substantial. For skin IV–V, pre-treatment with hydroquinone, tretinoin and/or glycolic acid may help lower the risk of PIH (post-inflammatory hyperpigmentation).'}]};
+  {h:'Skin Test and PIH',d:'Treatment Tips',p:'Always run a skin test before the first treatment, starting at the lowest suggested settings for the skin type. Take extra care with darker skin: with CO₂, the risk of dyspigmentation is substantial. For skin IV–VI, pre-treatment with hydroquinone, tretinoin and/or glycolic acid may help lower the risk of PIH (post-inflammatory hyperpigmentation).'}]};
 function yList(){return YCARDS[LY.topic];}
 function yCards(){const L=yList(),ix=LY.ci[LY.topic];
  return `<div class="lcar" id="lcar">${L.map(c=>`<div class="lcd"><div class="lch" style="color:#e8e8ea">${c.h}</div>${c.d?`<div class="lcdp">${c.d}</div>`:'<div style="height:6px"></div>'}<div class="lcp">${typeof c.p==='function'?c.p():c.p}</div></div>`).join('')}</div>
@@ -3375,7 +3375,7 @@ function ySide(){const side=document.querySelector('#learn .lside');if(!side)ret
  if(yHasC())rows+=`<div class="lrow ly2 ${T==='en'?'hl':''}"><span><i class="ydot" style="background:${YCO2};border-color:#8a6a5a"></i>CO₂</span>${st('cW',LY.cW,'W')}${st('cms',LY.cms,'ms')}<em class="ye">= ${m.Ec} mJ</em></div>`;
  if(yHasP())rows+=`<div class="lrow ly2 ${T==='en'?'hl':''}"><span><i class="ydot" style="background:${YGOLD}"></i>1570</span>${st('pW',LY.pW,'W')}${st('pms',LY.pms,'ms')}<em class="ye">= ${m.Ep} mJ</em></div>`;
  side.innerHTML=yCards()+rows+
-  `<div class="lrow ly2 ${T==='sk'||T==='dn'?'hl':''}"><span>Skin Type</span>${['I','II','III','IV','V'].map((s,i)=>c(LY.skin===i,'skin',i,s,`background:${SKC[i]};color:${i>=4?'#eee':'#222'};min-width:32px;height:32px`)).join('')}<span style="width:auto;margin-left:auto;padding-right:2px">Density</span><div class="ch st" data-y="den" data-v="-1">−</div><b class="fv" style="min-width:28px">${LY.den}</b><div class="ch st" data-y="den" data-v="1">+</div></div>`+
+  `<div class="lrow ly2 ${T==='sk'||T==='dn'?'hl':''}"><span>Skin Type</span>${['I','II','III','IV','V','VI'].map((s,i)=>c(LY.skin===i,'skin',i,s,`background:${SKC[i]};color:${i>=4?'#eee':'#222'};min-width:30px;height:32px`)).join('')}<span style="width:auto;margin-left:auto;padding-right:2px">Density</span><div class="ch st" data-y="den" data-v="-1">−</div><b class="fv" style="min-width:28px">${LY.den}</b><div class="ch st" data-y="den" data-v="1">+</div></div>`+
   `<div class="lrow"><span>Show</span>${c(LY.concerns,'conc',1,'Skin Concerns')}<div class="fire" data-y="fire" style="margin-left:auto">Fire</div><div class="fire" data-y="heal" style="background:${LY.fired?'#4a8f7a':'#3a3431'};margin-left:6px">${LY.healed?'Back to Day 0':'Show Healing'}</div></div>`+
   `<div id="qbars"></div><div class="lfoot">Teaching model · depth exaggerated</div>`;
  yBars();
@@ -3528,7 +3528,7 @@ function yPanel(){const p=document.getElementById('learn');
 function yPreset(){const s=LY.skin,lo=s<=2;
  if(LY.md==='hg'||LY.md==='hp'){Object.assign(LY,lo?{cW:20,cms:1.4,pW:10,pms:4,den:3}:{cW:15,cms:1,pW:8,pms:4,den:3});}
  else if(LY.md==='gs')Object.assign(LY,{cW:15,cms:.5,pW:7,pms:4,den:2});
- else if(LY.md==='co')Object.assign(LY,[{cW:30,cms:1.4,den:3},{cW:30,cms:1.4,den:3},{cW:30,cms:1.4,den:3},{cW:20,cms:1,den:2},{cW:10,cms:1,den:2}][s]);
+ else if(LY.md==='co')Object.assign(LY,[{cW:30,cms:1.4,den:3},{cW:30,cms:1.4,den:3},{cW:30,cms:1.4,den:3},{cW:20,cms:1,den:2},{cW:10,cms:1,den:2},{cW:10,cms:1,den:2}][s]);
  else Object.assign(LY,lo?{pW:10,pms:4,den:3}:{pW:8,pms:4,den:2});}
 const yNear=(L,v)=>L.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b,L[0]);
 function yOpen(){LY.open=true;LY.seen={};LY.fired=false;LY.healed=false;const M=S.mode,p=M&&S.p[M];
