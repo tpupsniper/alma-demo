@@ -2694,12 +2694,12 @@ function lKey(k3,kh,note){const l3=document.querySelector('#learn .l3'),lh=docum
  if(l3){let e=l3.querySelector('.lkey');if(!e){e=document.createElement('div');e.className='lkey';l3.appendChild(e);}e.classList.toggle('open',!!window.LKOPEN);e.innerHTML=`<div class="lkb" data-lkey="1">${window.LKOPEN?'Hide Key ▴':'Key ▾'}</div><div class="lkbd"><b>Key</b>${k3.map(i=>`<div>${lkSw(i)}<span>${i.t}</span></div>`).join('')}${note?`<div class="kn">${note}</div>`:''}</div>`;}
  if(lh){let e=lh.querySelector('.lhkey');if(!e){e=document.createElement('div');e.className='lhkey';lh.appendChild(e);}e.innerHTML=kh.map(i=>`<span>${lkSw(i)}${i.t}</span>`).join('');}}
 /* Soprano guided lesson: cards unlock cumulatively (755 → +810 → +1064 → +Trio, etc.) */
-const LSPEC={wl:[{wl:['755']},{wl:['810']},{wl:['1064']},{wl:['trio']}],fl:[{F:true},{},{skin:true}],md:[{mode:['SHR']},{mode:['HR']},{mode:['STACK'],n:true},{F:true}],sk:[{skin:true},{wl:true},{ice:true},{}]};
+const LSPEC={wl:[{wl:['755']},{wl:['810']},{wl:['1064']},{wl:['trio']}],fl:[{F:true},{},{skin:true}],md:[{mode:['SHR']},{mode:['HR']},{mode:['STACK'],n:true},{F:true}],sk:[{skin:true},{wl:true},{ice:true},{}],tl:[{},{mode:['STACK'],n:true},{mode:['SHR']},{},{},{F:true}]};
 function lkSop(){const t=LN.topic,i=lCardIdx();LN.seen=LN.seen||{};if(t!=='fa')LN.seen[t]=Math.max(LN.seen[t]||0,i<0?0:i);const sp=t==='fa'?null:lkSpec(LSPEC[t],LN.seen[t]);lkApply('la',sp);
  const ok=t==='wl'&&sp&&Array.isArray(sp.wl)&&!sp.wl.includes('trio')?sp.wl:null,L=document.getElementById('learn');[810,1064].forEach(w=>L.classList.toggle('lkw'+w,!!ok&&!ok.includes(String(w))));}
 function lKeySop(){lKey([{s:'glow',c:'#ff8a2a',t:'Treatment Heat'},{c:'#3a2214',t:'Hair Shaft & Follicle'},{c:'#f3d77a',t:'Hair Bulb · Sebaceous Gland'},{c:'#c8262e',s:'line',t:'Blood Vessels'},{c:'#eccb6a',t:'Adipose (Fat) Tissue'},{c:'#5fe0c8',s:'line',t:'DEJ'},{c:'linear-gradient(90deg,#ff5a5a,#f2f2f7,#5b8cff)',s:'grad',t:'Laser Reach · 755 · 810 · 1064'}],
  [{c:'#4a2a18',s:'line',t:'Hair'},{c:'#ff6a2a',t:'Heat'},{c:'#c8262e',t:'Vessels'},{c:'#f4e3a0',t:'Adipose'},{c:'#5fe0c8',s:'dash',t:'DEJ'},{c:'#ff5a5a',s:'dash',t:'Laser Reach'}],'Non-ablative: light heats the hair; the skin surface is not wounded.');}
-const LTOP={wl:'Wavelengths',fl:'Fluence',md:'Delivery Mode',sk:'Skin Type & Cooling',fa:'Full Access'};
+const LTOP={wl:'Wavelengths',fl:'Fluence',md:'Delivery Mode',sk:'Skin Type & Cooling',tl:'Titanium Lift',fa:'Full Access'};
 const LTXT={
  wl:`<b>All three Trio wavelengths aim at the melanin in the hair follicle.</b> They differ in how strongly melanin absorbs them and how deep they reach. <i>Typical penetration depth:</i><ul><li><b style="color:#ff6a6a">755 nm</b>, about 2.1 mm deep. It has the strongest melanin absorption, so it works best on finer, lighter and shallower hair.</li><li><b style="color:#e4e4ee">810 nm</b>, about 2.3 mm deep. It is the middle ground: good absorption with deeper reach, for most hair.</li><li><b style="color:#7da2ff">1064 nm</b>, about 3.5 mm deep. It has the lowest melanin absorption, which makes it the safest for darker skin, and it reaches the deepest bulbs and the papilla with its blood supply.</li></ul>No wavelength heats deep tissue more than shallow tissue. Longer wavelengths keep more of their energy at depth. That is why the Trio fires all three at once.`,
  fl:`<b>Fluence is the energy delivered per cm² in each pulse.</b> More fluence puts more heat into every chromophore it hits: the melanin in the follicle, and also the melanin in the epidermis.<ul><li>Raise fluence and the follicles reach treatment heat faster, but the epidermis heats up too.</li><li>That is why the presets lower SHR fluence as skin gets darker: 10 J/cm² for skin I–III, 8 for IV, 7 for V and 5 for VI.</li></ul>Change the fluence and fire to watch both bars move.`,
@@ -2955,7 +2955,7 @@ document.getElementById('learn').addEventListener('click',e=>{const t=e.target.c
 function lSet(a,v){
  if(a==='close')return lClose();
  if(a==='card'){return lCardTo(lCardIdx()+(+v));}
- if(a==='topic'){LN.topic=v;if(v==='md')LN.ci.md=LN.mode==='HR'?1:LN.mode==='STACK'?2:0;}
+ if(a==='topic'){LN.topic=v;if(v==='md')LN.ci.md=LN.mode==='HR'?1:LN.mode==='STACK'?2:0;if(v==='tl')lTlPre(LCARDS.tl[LN.ci.tl||0]);}
  else if(a==='wl'){LN.wl=v==='trio'?'trio':+v;lSetF();}
  else if(a==='skin'){LN.skin=+v;if(LN.wl==='trio')lSetF();}
  else if(a==='mode'){if(LN.mode!==v){LN.mode=v;lSetF();}const mi=LCARDS.md.findIndex(c=>c.set===v);if(LN.topic==='md'&&mi>=0&&LN.ci.md<3)LN.ci.md=mi;}
@@ -2991,7 +2991,16 @@ const LCARDS={
   {h:'Wavelength Matters',d:'755 Most, 1064 Least',p:'Melanin absorbs 755 the most and 1064 the least. On darker skin, the longer wavelengths protect the epidermis. Compare 755 and 1064 on skin VI.'},
   {h:'ICE Cooling',d:'Cold Sapphire Tip',p:'ICE cools the skin surface during treatment while the heat stays in the dermis, where the follicles are. Turn it off and fire to see the epidermis heat up.'},
   {h:'Cleared for All Skin Types',d:'Skin Types I–VI and Tanned Skin',p:'Soprano is FDA cleared for skin types I–VI and tanned skin.'}]};
-LN.ci={fl:0,md:0,sk:0,fa:0};LCARDS.fa=[LFA];
+/* Titanium Lift lesson. Source: QRG Titanium Lift.pdf (TitaniumLift Treatment Guide Rev 1, 2026), Desktop/ALMA/GUI Project/Device Assets/QRGs.
+   The TitaniumLift training deck is marked Confidential, so nothing here is taken only from it. */
+LCARDS.tl=[{h:'TitaniumLift',d:'Facial Tightening With the Trio',pre:{set:'SHR',F:5},p:'TitaniumLift is a face protocol that pairs two Trio modes: <b>SHR Stack</b> stamps for fast, focused, deep heating, and <b>SHR</b> in-motion passes for gradual, even bulk heating. Treatment areas: cheek, double chin and jawline.'},
+ {h:'Step 1 · SHR Stack',d:'5 Stacks · 4–5 J/cm² · 10 kJ',set:'STACK',pre:{set:'STACK',F:5,n:5},p:'Start on one side of the face. Hold still, fire a 5-pulse stamp, then move to the next spot. Avoid Stack where facial fat should be preserved, such as the mid-cheek. <span class="lfire">Fire the Laser</span>'},
+ {h:'Step 2 · SHR In-Motion',d:'4–5 J/cm² · 10 kJ',set:'SHR',pre:{set:'SHR',F:5},p:'Switch to SHR on the same side and keep the handpiece moving for even, uniform heat across the whole area. <span class="lfire">Fire the Laser</span>'},
+ {h:'Steps 3 and 4 · Other Side',d:'Stack, Then SHR Again',p:'Finish one side (Stack + SHR) before treating the other, to keep the heat built up. The Standard Protocol totals about 40 kJ for the full face in 20–30 minutes. Give the side with more fat more Stack, and adjust the output for asymmetry.'},
+ {h:'Three Protocols',d:'Standard · Signature · Premier',p:'<b>Standard:</b> about 40 kJ full face. Ideal for new providers. <b>Signature:</b> about 80–100 kJ full face (20–25 kJ per step). Suited to returning patients. <b>Premier:</b> about 150–200 kJ full face in 30–40 minutes. An aggressive protocol for experienced providers only.'},
+ {h:'Comfort and Care',d:'Gel, Test Spot, Every 2–4 Weeks',p:'Apply clear ultrasound gel generously and keep full handpiece contact. Perform a test spot first. If the patient is uncomfortable, lower the fluence by 1 J/cm². Use lower fluence and an in-motion technique on skin types V–VI. Do not treat areas where the patient wants to keep hair, such as a beard. Treat every 2–4 weeks; results build over several sessions. Try the fluence, then <span class="lfire">Fire the Laser</span>.'}];
+function lTlPre(c){if(!c||!c.pre)return false;const q=c.pre;LN.wl='trio';LN.mode=q.set||LN.mode;if(q.F)LN.F=q.F;if(q.n)LN.n=q.n;LN.healed=false;return true;}
+LN.ci={fl:0,md:0,sk:0,tl:0,fa:0};LCARDS.fa=[LFA];
 function lCardList(){return LN.topic==='wl'?LCARD:LCARDS[LN.topic];}
 function lCardIdx(){return LN.topic==='wl'?LCARD.findIndex(c=>String(c.k)===String(LN.wl)):LN.ci[LN.topic];}
 function lCards(){const L=lCardList(),ix=lCardIdx();
@@ -3002,7 +3011,7 @@ function lCardGo(smooth){const car=document.getElementById('lcar');if(!car)retur
 function lCardTo(n){const L=lCardList();if(!L||!isFinite(n))return;n=Math.max(0,Math.min(L.length-1,n));if(n===lCardIdx())return;
  if(LN.topic==='wl'&&n>lCardIdx()&&!(LN.fired||{})[String(LN.wl)]){lCardGo(true);lFireCue();return;}
  if(LN.topic==='wl')return lSet('wl',String(L[n].k));
- LN.ci[LN.topic]=n;const c=L[n];if(c.set&&c.set!==LN.mode)return lSet('mode',c.set);lPanelSide();}
+ LN.ci[LN.topic]=n;const c=L[n];if(LN.topic==='tl'&&lTlPre(c)){lPanelSide();lHisto();lApply();return;}if(c.set&&c.set!==LN.mode)return lSet('mode',c.set);lPanelSide();}
 function lPanelSide(){const side=document.querySelector('#learn .lside');if(!side)return;
  const c=(on,a,v,t,st)=>`<div class="ch ${on?'on':''}" data-la="${a}" data-v="${v}" ${st?`style="${st}"`:''}>${t}</div>`;
  const fr=LN.mode==='HR'?[5,60]:LN.mode==='STACK'?[1,10]:[1,20];
