@@ -3837,7 +3837,7 @@ function iqClick(a,t){const v=t.dataset.v;
    const q=list[i];root.innerHTML=`<div class="xc"><div class="qz-p"><i style="width:${i/list.length*100}%"></i></div><h4>${topic==='all'?'Mixed Quiz':Q[topic][0]} · Question ${i+1} of ${list.length}</h4><div class="qz-q">${q[0]}</div>${q[1].map((o,j)=>`<div class="qz-o" data-j="${j}">${o}</div>`).join('')}<div id="qzE"></div></div>`;
    root.querySelectorAll('.qz-o').forEach(o=>o.addEventListener('click',()=>{const j=+o.dataset.j,ok=j===q[2];if(ok)score++;root.querySelectorAll('.qz-o').forEach((x,k)=>{x.classList.add('lock');if(k===q[2])x.classList.add('ok');else if(k===j)x.classList.add('no');});root.querySelector('#qzE').innerHTML=`<div class="qz-e"><b>${ok?'Correct.':'Not quite.'}</b> ${q[3]}</div><div class="qz-n" id="qzN">${i===list.length-1?'See Score':'Next Question'}</div>`;root.querySelector('#qzN').addEventListener('click',()=>{if(i===list.length-1)done=true;else i++;draw();});}));}
   if(topic)start(topic);else draw();}
- XT.add('quiz',{t:'Check Yourself',sub:'Short quizzes on every topic',where:'sci',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4M12 18h.01"/></svg>',render});
+ XT.add('quiz',{t:'Check Yourself',sub:'Short quizzes on every topic',where:'sci',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L13 13.8l-3.8 1 1-3.8z"/></svg>',render});
 })();
 
 
@@ -4184,7 +4184,7 @@ function iqClick(a,t){const v=t.dataset.v;
 
 (function(){
  const X=window.XT,qk=(v,w)=>{let k=String(v||'');if(k==='pixel'&&w==='fem')k='pixelfem';if(k==='sopranopl')k='sopranoti';return X.QUIZ&&X.QUIZ.DEV[k]?k:null;};
- const IC='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4M12 18h.01"/></svg>';
+ const IC='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L13 13.8l-3.8 1 1-3.8z"/></svg>';
  function tick(){try{
   const st=document.querySelector('.hm-strip');if(st){const go=st.querySelector('.go[data-a=sys]'),k=go&&qk(go.dataset.v,go.dataset.w);let b=st.querySelector('.qzgo');
    if(k&&!go.dataset.ttl){if(!b){b=document.createElement('div');b.className='go qzgo';b.innerHTML=IC+' Take Quiz';b.addEventListener('click',e=>{e.stopPropagation();X.open('quiz',b.dataset.k);});st.insertBefore(b,go);}b.dataset.k=k;}else if(b)b.remove();}
